@@ -1,4 +1,4 @@
-Welcome to the SematicSegmentation wiki!
+# Welcome to the SematicSegmentation wiki!
 
 These scripts are setup to run on a GPU with PyTorch : torch version 1.0.1.post2 and torchvision version 0.2.1.
 
@@ -15,3 +15,5 @@ Inside this version of PandoraPFA, feature branches of the PandoraSDK and LArCon
 Furthermore, inside this feature branch we have deep learning versions of the cluster and pfo characterisation algorithms that work by simply counting whether a cluster contains more shower or track like hits.  I have also adapted the SimpleClusterCreation algorithm to have options that make it consider only shower like identified hits.  
 
 These branches are all works in progress so apologies for their ugliness! 
+
+In this repository there are also PandoraSettings folders containing the xml files that I used for testing and training this hit based track shower ID.  There is also a Model folder containing a .pt that will run on a CPU.  It was the model discussed in this presentation : https://www.hep.phy.cam.ac.uk/~sg568/DUNECollaborationMeeting_Green_2019_9_24.pdf 
