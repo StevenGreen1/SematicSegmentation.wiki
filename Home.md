@@ -12,7 +12,7 @@ In LArSoft you can use the following command to setup a PyTorch version that wil
 
 A version of Pandora using this trained model can be found here : https://github.com/StevenGreen1/PandoraPFA/tree/feature/PyTorchTrkShwId
 
-When building this code you need to point cmake to the torch libraries.  To do this run `PATH_TO_TORCH="/cvmfs/uboone.opensciencegrid.org/products/libtorch/v1_0_1/Linux64bit+3.10-2.17-e17-prof/lib/python2.7/site-packages/torch"` and then when running the cmake steps for PandoraPFA and LArReco include `-DCMAKE_PREFIX_PATH="${PATH_TO_TORCH}/share/cmake"`.  
+When building this code you need to point cmake to the torch libraries.  To do this run `export PATH_TO_TORCH="/cvmfs/uboone.opensciencegrid.org/products/libtorch/v1_0_1/Linux64bit+3.10-2.17-e17-prof/lib/python2.7/site-packages/torch"` and then when running the cmake steps for PandoraPFA and LArReco include `-DCMAKE_PREFIX_PATH="${PATH_TO_TORCH}/share/cmake"`.  
 
 e.g. for PandoraPFA : 
 cmake -DCMAKE_PREFIX_PATH="${PATH_TO_TORCH}/share/cmake" -DPANDORA_MONITORING=ON -DPANDORA_EXAMPLE_CONTENT=OFF -DPANDORA_LAR_CONTENT=ON -DPANDORA_LC_CONTENT=OFF -DCMAKE_CXX_FLAGS="-std=c++17 -Wno-implicit-fallthrough" .. 
