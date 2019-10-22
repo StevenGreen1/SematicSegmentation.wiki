@@ -12,6 +12,11 @@ In LArSoft you can use the following command to setup a PyTorch version that wil
 
 A version of Pandora using this trained model can be found here : https://github.com/StevenGreen1/PandoraPFA/tree/feature/PyTorchTrkShwId
 
+When building this code you need to point cmake to the torch libraries.  To do this run `PATH_TO_TORCH="/cvmfs/uboone.opensciencegrid.org/products/libtorch/v1_0_1/Linux64bit+3.10-2.17-e17-prof/lib/python2.7/site-packages/torch"` and then when running the cmake steps for PandoraPFA and LArReco include `-DCMAKE_PREFIX_PATH="${PATH_TO_TORCH}/share/cmake"`.  
+
+e.g. for PandoraPFA : 
+cmake -DCMAKE_PREFIX_PATH="${PATH_TO_TORCH}/share/cmake" -DPANDORA_MONITORING=ON -DPANDORA_EXAMPLE_CONTENT=OFF -DPANDORA_LAR_CONTENT=ON -DPANDORA_LC_CONTENT=OFF -DCMAKE_CXX_FLAGS="-std=c++17 -Wno-implicit-fallthrough" .. 
+
 Inside this version of PandoraPFA, feature branches of the PandoraSDK and LArContent are used.  The feature branch of the SDK containing a calo hit properties map that could be used for quickly adding hit based properties.  Long term, useful properties should be made clear member variables. The LArContent feature branch contains a hit based track shower id setting algorithm in the LArDeepLearning folder. This reads in the input images and sets the IsTrack or IsShower key in the properties map that can then be used downstream in the reconstruction.
 
 Furthermore, inside this feature branch we have deep learning versions of the cluster and pfo characterisation algorithms that work by simply counting whether a cluster contains more shower or track like hits.  I have also adapted the SimpleClusterCreation algorithm to have options that make it consider only shower like identified hits.  
