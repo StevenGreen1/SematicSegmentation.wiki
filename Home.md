@@ -11,7 +11,7 @@ The convert.py script is needed because a model trained on a GPU, producing a mo
 In LArSoft you can use the following command to setup a PyTorch version that will work with this script : setup libtorch v1_0_1 -f Linux64bit+3.10-2.17 -q e17:prof
 
 The setup script I used contained the following lines : 
-``source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
+`source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
 source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh
 
 export LIBGL_ALWAYS_SOFTWARE=1
@@ -25,7 +25,7 @@ setup python v2_7_13d -f Linux64bit+3.10-2.17
 setup eigen v3_3_3
 setup root v6_16_00 -f Linux64bit+3.10-2.17 -q e17:prof
 setup libtorch v1_0_1 -f Linux64bit+3.10-2.17 -q e17:prof
-setup cmake v3_14_3 -f Linux64bit+2.6-2.12``
+setup cmake v3_14_3 -f Linux64bit+2.6-2.12`
 
 A version of Pandora using this trained model can be found here : https://github.com/StevenGreen1/PandoraPFA/tree/feature/PyTorchTrkShwId
 
