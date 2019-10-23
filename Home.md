@@ -10,6 +10,23 @@ The convert.py script is needed because a model trained on a GPU, producing a mo
 ## Using the Model in Pandora
 In LArSoft you can use the following command to setup a PyTorch version that will work with this script : setup libtorch v1_0_1 -f Linux64bit+3.10-2.17 -q e17:prof
 
+The setup script I used contained the following lines : 
+``source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
+source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh
+
+export LIBGL_ALWAYS_SOFTWARE=1
+export GALLIUM_DRIVER=softpipe
+export DRAW_USE_LLVM=0
+
+setup gcc v7_3_0 -f Linux64bit+3.10-2.17
+setup git v2_4_6 -f Linux64bit+3.10-2.17
+setup python v2_7_13d -f Linux64bit+3.10-2.17
+
+setup eigen v3_3_3
+setup root v6_16_00 -f Linux64bit+3.10-2.17 -q e17:prof
+setup libtorch v1_0_1 -f Linux64bit+3.10-2.17 -q e17:prof
+setup cmake v3_14_3 -f Linux64bit+2.6-2.12``
+
 A version of Pandora using this trained model can be found here : https://github.com/StevenGreen1/PandoraPFA/tree/feature/PyTorchTrkShwId
 
 When building this code you need to point cmake to the torch libraries.  To do this run `export PATH_TO_TORCH="/cvmfs/uboone.opensciencegrid.org/products/libtorch/v1_0_1/Linux64bit+3.10-2.17-e17-prof/lib/python2.7/site-packages/torch"` and then when running the cmake steps for PandoraPFA and LArReco include `-DCMAKE_PREFIX_PATH="${PATH_TO_TORCH}/share/cmake"`.  
